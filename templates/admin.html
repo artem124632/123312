@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Админ панель — {{ settings['clan_name'] }}{% endblock %}
+{% block content %}
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="skull">☠</span><span class="brand-text">Админ панель</span></div>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">На сайт</a>
+      <a href="{{ url_for('admin_logout') }}" class="nav-cta">Выйти</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container admin-wrap">
+  <div class="admin-card">
+    <h2>Настройки клана</h2>
+    <form method="POST">
+      <input type="hidden" name="action" value="settings">
+      <label>Название клана<input type="text" name="clan_name" value="{{ settings['clan_name'] }}"></label>
+      <label>Слоган<input type="text" name="clan_tagline" value="{{ settings['clan_tagline'] }}"></label>
+      <label>О клане<textarea name="clan_about" rows="4">{{ settings['clan_about'] }}</textarea></label>
+      <label>Discord ссылка<input type="text" name="discord_url" value="{{ settings['discord_url'] }}"></label>
+      <label>Правила (каждое с новой строки)<textarea name="rules" rows="8">{{ settings['rules'] }}</textarea></label>
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h2>Добавить участника</h2>
+    <form method="POST">
+      <input type="hidden" name="action" value="add_member">
+      <label>Никнейм<input type="text" name="nickname" required></label>
+      <label>Звание<input type="text" name="rank" placeholder="Лидер / Офицер / Боец" required></label>
+      <label>Описание<textarea name="description" rows="2"></textarea></label>
+      <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h2>Состав клана ({{ members|length }})</h2>
+    {% if members %}
+    <div class="admin-members">
+      {% for m in members %}
+      <details class="admin-member">
+        <summary>
+          <span class="m-nick">{{ m['nickname'] }}</span>
+          <span class="m-rank">{{ m['rank'] }}</span>
+        </summary>
+        <form method="POST" class="edit-form">
+          <input type="hidden" name="action" value="edit_member">
+          <input type="hidden" name="id" value="{{ m['id'] }}">
+          <label>Никнейм<input type="text" name="nickname" value="{{ m['nickname'] }}"></label>
+          <label>Звание<input type="text" name="rank" value="{{ m['rank'] }}"></label>
+          <label>Описание<textarea name="description" rows="2">{{ m['description'] or '' }}</textarea></label>
+          <div class="row">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+          </div>
+        </form>
+        <form method="POST" onsubmit="return confirm('Удалить участника?')">
+          <input type="hidden" name="action" value="delete_member">
+          <input type="hidden" name="id" value="{{ m['id'] }}">
+          <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+      </details>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">Пока нет участников.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

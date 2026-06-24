@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Вход — Админ панель{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-skull">☠</div>
+    <h1>Админ панель</h1>
+    <p class="muted">Введите пароль для входа</p>
+    <form method="POST" class="login-form">
+      <input type="password" name="password" placeholder="Пароль" required autofocus>
+      <button type="submit" class="btn btn-primary btn-block">Войти</button>
+    </form>
+    <a href="{{ url_for('index') }}" class="back-link">← На сайт</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ clan_name }} — Официальный сайт клана{% endblock %}
+{% block content %}
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="skull">☠</span>
+      <span class="brand-text">{{ clan_name }}</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">О клане</a>
+      <a href="#roster">Состав</a>
+      <a href="#rules">Правила</a>
+      <a href="{{ discord_url }}" target="_blank" class="nav-cta">Discord</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-skull">☠</div>
+    <h1 class="hero-title">{{ clan_name }}</h1>
+    <p class="hero-tagline">{{ clan_tagline }}</p>
+    <div class="hero-actions">
+      <a href="{{ discord_url }}" target="_blank" class="btn btn-primary">Вступить в Discord</a>
+      <a href="#roster" class="btn btn-ghost">Состав клана</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">О клане</span>
+      <h2>Кто мы такие</h2>
+    </div>
+    <p class="about-text">{{ clan_about }}</p>
+  </div>
+</section>
+
+<section id="roster" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Состав</span>
+      <h2>Бойцы клана</h2>
+    </div>
+    {% if members %}
+    <div class="members-grid">
+      {% for m in members %}
+      <div class="member-card">
+        <div class="member-avatar">{{ m['nickname'][:1]|upper }}</div>
+        <div class="member-info">
+          <div class="member-nick">{{ m['nickname'] }}</div>
+          <div class="member-rank">{{ m['rank'] }}</div>
+          {% if m['description'] %}<div class="member-desc">{{ m['description'] }}</div>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="empty">Состав скоро будет объявлен.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="rules" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Правила</span>
+      <h2>Кодекс клана</h2>
+    </div>
+    <div class="rules-list">
+      {% for r in rules %}
+        <div class="rule-item"><span class="rule-num">{{ loop.index }}</span><span>{{ r }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="brand">
+      <span class="skull">☠</span>
+      <span class="brand-text">{{ clan_name }}</span>
+    </div>
+    <p>© 2026 {{ clan_name }}. Все права защищены.</p>
+  </div>
+</footer>
+{% endblock %}
